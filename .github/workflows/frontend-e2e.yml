@@ -6,9 +6,6 @@ on:
   push:
     branches: [develop]
   workflow_dispatch:
-  schedule:
-    # Daily 06:00 Asia/Seoul, on the default branch (develop).
-    - cron: '0 21 * * *'
 
 concurrency:
   group: frontend-e2e-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
